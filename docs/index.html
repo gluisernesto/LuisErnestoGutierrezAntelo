@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luis Ernesto Gutierrez Antelo | Legal Intelligence Platform</title>
+
+    <!-- Tailwind CSS (only external dependency) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        slate: { 950: '#020617' },
+                        orange: { 600: '#ea580c' }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #ffffff;
+            color: #020617;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .text-monumental {
+            font-size: clamp(3rem, 7vw, 6.5rem);
+            line-height: 0.85;
+            letter-spacing: -0.05em;
+        }
+
+        [data-view] {
+            display: none;
+        }
+
+        [data-view].active {
+            display: block;
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <nav
+        class="w-full py-6 px-6 md:px-12 flex items-center justify-between bg-white/90 backdrop-blur-md sticky top-0 z-50">
+        <div class="flex items-center space-x-4 cursor-pointer" onclick="switchView('home')">
+            <div
+                class="w-10 h-10 bg-slate-950 rounded-full flex items-center justify-center text-white font-black text-lg shadow-lg">
+                L</div>
+        </div>
+        <div class="flex items-center gap-8">
+            <div class="hidden md:flex gap-8">
+                <button onclick="switchView('home')" id="nav-home"
+                    class="text-[10px] font-bold tracking-[0.2em] uppercase text-orange-600">INICIO</button>
+                <button onclick="switchView('cv')" id="nav-cv"
+                    class="text-[10px] font-bold tracking-[0.2em] uppercase text-slate-400 hover:text-slate-900">EXPERIENCIA</button>
+                <button onclick="switchView('blog')" id="nav-blog"
+                    class="text-[10px] font-bold tracking-[0.2em] uppercase text-slate-400 hover:text-slate-900">DIARIO</button>
+            </div>
+            <button onclick="toggleLang()" id="lang-btn"
+                class="border-2 border-slate-950 px-3 py-1 rounded text-[10px] font-black hover:bg-slate-950 hover:text-white transition-colors">ES</button>
+        </div>
+    </nav>
+
+    <!-- HOME VIEW -->
+    <section id="home-view" data-view class="active">
+        <div class="px-6 md:px-12 pt-10 pb-20 max-w-[1600px] mx-auto animate-fade-in">
+            <!-- Desktop: 2-column grid, Mobile: single column -->
+            <div class="grid lg:grid-cols-12 gap-8">
+
+                <!-- Left Column: Content -->
+                <div class="lg:col-span-8 space-y-16 flex flex-col justify-center order-1">
+                    <!-- Hero Title -->
+                    <div class="space-y-4">
+                        <h1 class="text-monumental font-black text-slate-950 tracking-tighter leading-[0.85]">
+                            <span id="hero-title-1">LEGAL,</span> <br />
+                            <span id="hero-title-2">BUSINESS,</span> <br />
+                            <span id="hero-title-3" class="text-orange-600">DATA.</span>
+                        </h1>
+
+                        <!-- Full Name - ALL DEVICES -->
+                        <p class="text-sm font-black uppercase tracking-[0.25em] text-slate-950 pt-4">
+                            Luis Ernesto Gutierrez Antelo
+                        </p>
+
+                        <p class="text-xl md:text-2xl text-slate-400 font-medium tracking-tight max-w-2xl">
+                            Decoding Law through MBA Strategy and Data Science.
+                        </p>
+                    </div>
+
+                    <!-- Profile Card - MOBILE ONLY (shown between title and pillars) -->
+                    <div class="lg:hidden">
+                        <div
+                            class="bg-slate-50 p-3 rounded-[2.5rem] shadow-2xl border border-slate-100 max-w-md mx-auto">
+                            <div class="aspect-[3/4] bg-slate-200 rounded-[2rem] overflow-hidden mb-6">
+                                <img src="assets/profile.jpg"
+                                    class="w-full h-full object-cover transition-all duration-700" alt="Luis Profile"
+                                    onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800'" />
+                            </div>
+                            <div class="px-5 pb-6">
+                                <div class="flex justify-between items-end border-b border-slate-200 pb-6 mb-6">
+                                    <div>
+                                        <p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1"
+                                            id="profile-loc-label-mobile">LOCALIZACIÓN</p>
+                                        <p class="text-sm font-bold text-slate-900">Santa Cruz, Bolivia</p>
+                                    </div>
+                                    <div class="text-right">
+                                        <p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1"
+                                            id="profile-traj-label-mobile">TRAYECTORIA</p>
+                                        <p class="text-sm font-bold text-slate-900" id="profile-years-mobile">13+ Años
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="flex justify-center gap-6 text-slate-300">
+                                    <a href="https://linkedin.com"
+                                        class="hover:text-orange-600 hover:scale-110 transition-all">
+                                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                            <path
+                                                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                                        </svg>
+                                    </a>
+                                    <a href="mailto:gutierrezantelo@gmail.com"
+                                        class="hover:text-orange-600 hover:scale-110 transition-all">
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                        </svg>
+                                    </a>
+                                    <a href="https://wa.me/59175574321"
+                                        class="hover:text-orange-600 hover:scale-110 transition-all">
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                                        </svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pillars -->
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <!-- Pillar 1: Legal Ops -->
+                        <div
+                            class="bg-white border border-slate-100 p-8 rounded-[2rem] shadow-sm hover:shadow-xl hover:border-orange-200 transition-all group">
+                            <div class="text-slate-300 group-hover:text-orange-600 mb-6 transition-colors">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                            </div>
+                            <h3 class="text-[10px] font-black uppercase tracking-widest mb-2 text-slate-950"
+                                id="pillar-ops-title">LEGAL OPS</h3>
+                            <p class="text-xs text-slate-500 font-medium leading-relaxed" id="pillar-ops-desc">
+                                Escalabilidad
+                                de procesos y CLM para ecosistemas de alta velocidad.</p>
+                        </div>
+                        <!-- Pillar 2: Strategy -->
+                        <div
+                            class="bg-white border border-slate-100 p-8 rounded-[2rem] shadow-sm hover:shadow-xl hover:border-orange-200 transition-all group">
+                            <div class="text-slate-300 group-hover:text-orange-600 mb-6 transition-colors">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                                </svg>
+                            </div>
+                            <h3 class="text-[10px] font-black uppercase tracking-widest mb-2 text-slate-950"
+                                id="pillar-strat-title">STRATEGY</h3>
+                            <p class="text-xs text-slate-500 font-medium leading-relaxed" id="pillar-strat-desc">
+                                Alineación
+                                jurídica con el ROI y visión de negocio nivel MBA.</p>
+                        </div>
+                        <!-- Pillar 3: Data Analysis -->
+                        <div
+                            class="bg-white border border-slate-100 p-8 rounded-[2rem] shadow-sm hover:shadow-xl hover:border-orange-200 transition-all group">
+                            <div class="text-slate-300 group-hover:text-orange-600 mb-6 transition-colors">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
+                                </svg>
+                            </div>
+                            <h3 class="text-[10px] font-black uppercase tracking-widest mb-2 text-slate-950"
+                                id="pillar-data-title">DATA ANALYSIS</h3>
+                            <p class="text-xs text-slate-500 font-medium leading-relaxed" id="pillar-data-desc">
+                                Mitigación
+                                de riesgos mediante analítica predictiva y data-driven decisions.</p>
+                        </div>
+                    </div>
+
+                    <!-- CTA Button -->
+                    <div>
+                        <button onclick="switchView('cv')"
+                            class="bg-slate-950 text-white px-8 py-5 rounded-2xl font-bold flex items-center hover:bg-orange-600 transition-all shadow-xl hover:shadow-2xl hover:-translate-y-1">
+                            <span id="cta-btn">Explorar Perfil</span>
+                            <svg class="ml-3 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Profile Card - DESKTOP ONLY -->
+                <div class="hidden lg:block lg:col-span-4 relative order-2">
+                    <div class="sticky top-28 bg-slate-50 p-3 rounded-[2.5rem] shadow-2xl border border-slate-100">
+                        <div class="aspect-[3/4] bg-slate-200 rounded-[2rem] overflow-hidden mb-6 relative group">
+                            <img src="assets/profile.jpg" class="w-full h-full object-cover transition-all duration-700"
+                                alt="Luis Profile"
+                                onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800'" />
+                        </div>
+                        <div class="px-5 pb-6">
+                            <div class="flex justify-between items-end border-b border-slate-200 pb-6 mb-6">
+                                <div>
+                                    <p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1"
+                                        id="profile-loc-label">LOCALIZACIÓN</p>
+                                    <p class="text-sm font-bold text-slate-900">Santa Cruz, Bolivia</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1"
+                                        id="profile-traj-label">TRAYECTORIA</p>
+                                    <p class="text-sm font-bold text-slate-900" id="profile-years">13+ Años</p>
+                                </div>
+                            </div>
+                            <div class="flex justify-center gap-6 text-slate-300">
+                                <a href="https://linkedin.com"
+                                    class="hover:text-orange-600 hover:scale-110 transition-all">
+                                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                        <path
+                                            d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                                    </svg>
+                                </a>
+                                <a href="mailto:gutierrezantelo@gmail.com"
+                                    class="hover:text-orange-600 hover:scale-110 transition-all">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                    </svg>
+                                </a>
+                                <a href="https://wa.me/59175574321"
+                                    class="hover:text-orange-600 hover:scale-110 transition-all">
+                                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CV VIEW -->
+    <section id="cv-view" data-view>
+        <div class="max-w-[1400px] mx-auto px-6 md:px-12 pt-10 pb-20 animate-fade-in">
+            <div class="grid lg:grid-cols-12 gap-16">
+                <div class="lg:col-span-8">
+                    <div class="mb-12">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="w-12 h-[2px] bg-orange-600"></div>
+                            <p class="text-[10px] font-black uppercase tracking-[0.3em] text-orange-600" id="cv-super">
+                                TRAYECTORIA PROFESIONAL</p>
+                        </div>
+                        <h2 class="text-monumental font-black text-slate-950 tracking-tighter leading-none"
+                            id="cv-title">Experiencia.</h2>
+                    </div>
+
+                    <div class="space-y-6" id="jobs-container"></div>
+                </div>
+
+                <div class="lg:col-span-4 relative">
+                    <div class="lg:sticky lg:top-32 space-y-8 pt-10 lg:pt-32">
+                        <div class="bg-slate-50 rounded-[2.5rem] p-10 border border-slate-100">
+                            <h4 class="text-[10px] font-black uppercase tracking-[0.3em] text-slate-300 border-b border-slate-200 pb-4 mb-6"
+                                id="edu-title">EDUCACIÓN</h4>
+                            <div class="space-y-8" id="edu-container"></div>
+                        </div>
+
+                        <div class="bg-slate-50 rounded-[2.5rem] p-10 border border-slate-100">
+                            <h4 class="text-[10px] font-black uppercase tracking-[0.3em] text-slate-300 border-b border-slate-200 pb-4 mb-6"
+                                id="stack-title">TECH STACK</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="bg-white border border-slate-200 px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest text-slate-900 shadow-sm">SQL</span>
+                                <span
+                                    class="bg-white border border-slate-200 px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest text-slate-900 shadow-sm">PYTHON</span>
+                                <span
+                                    class="bg-white border border-slate-200 px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest text-slate-900 shadow-sm">TABLEAU</span>
+                                <span
+                                    class="bg-white border border-slate-200 px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest text-slate-900 shadow-sm">GLOBAL
+                                    MOBILITY</span>
+                                <span
+                                    class="bg-white border border-slate-200 px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest text-slate-900 shadow-sm">COMPLIANCE</span>
+                                <span
+                                    class="bg-white border border-slate-200 px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest text-slate-900 shadow-sm">RISK
+                                    MGMT</span>
+                                <span
+                                    class="bg-white border border-slate-200 px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest text-slate-900 shadow-sm">CLM</span>
+                                <span
+                                    class="bg-white border border-slate-200 px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest text-slate-900 shadow-sm">SOPS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BLOG VIEW -->
+    <section id="blog-view" data-view>
+        <div class="max-w-[1400px] mx-auto px-6 md:px-12 pt-10 pb-20 animate-fade-in min-h-[60vh]">
+            <div class="space-y-6 mb-16 text-center lg:text-left">
+                <h2 class="text-monumental font-black text-slate-950 tracking-tighter leading-none italic"
+                    id="blog-title">Diario.</h2>
+                <p class="text-2xl text-slate-400 font-medium italic">"<span id="blog-tagline">Intersection of Law,
+                        Business, and Data Science.</span>"</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <div class="group cursor-pointer">
+                    <div
+                        class="aspect-square bg-slate-50 border border-slate-100 rounded-[2.5rem] mb-8 relative overflow-hidden">
+                        <div
+                            class="absolute inset-0 flex items-center justify-center text-slate-200 group-hover:text-orange-600 group-hover:scale-110 transition-all duration-500">
+                            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                            </svg>
+                        </div>
+                        <div class="absolute top-6 left-6 bg-white shadow-sm px-3 py-1 rounded border border-slate-100">
+                            <span
+                                class="text-[9px] font-black uppercase tracking-widest text-orange-600">LEGALOPS</span>
+                        </div>
+                    </div>
+                    <div class="px-2">
+                        <span class="text-[10px] font-black text-slate-300 uppercase tracking-widest block mb-2">07 FEB
+                            2026</span>
+                        <h3
+                            class="text-3xl font-black text-slate-950 mb-3 leading-tight group-hover:text-orange-600 transition-colors">
+                            LegalOps: El Sistema Operativo del Derecho</h3>
+                        <p class="text-sm text-slate-500 font-medium leading-relaxed line-clamp-3">Por qué el futuro del
+                            derecho corporativo está en la arquitectura de procesos y no solo en el conocimiento
+                            sustantivo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-12 border-t border-slate-100 flex justify-center items-center gap-2 mt-auto">
+        <div class="w-5 h-5 bg-slate-950 rounded flex items-center justify-center text-white text-[8px] font-bold">L
+        </div>
+        <span class="text-[10px] font-black uppercase tracking-widest text-slate-900">LUIS ERNESTO GUTIERREZ ANTELO ©
+            2026</span>
+    </footer>
+
+    <!-- VANILLA JAVASCRIPT -->
+    <script>
+        // STATE
+        const state = {
+            view: 'home',
+            lang: 'es',
+            expandedJob: null
+        };
+
+        // DATA
+        const translations = {
+            es: {
+                nav: { home: 'INICIO', exp: 'EXPERIENCIA', blog: 'DIARIO', btn: 'ES' },
+                hero: {
+                    title1: 'LEGAL,', title2: 'BUSINESS,', title3: 'DATA.',
+                    pillars: {
+                        ops: { title: 'LEGAL OPS', desc: 'Escalabilidad de procesos y CLM para ecosistemas de alta velocidad.' },
+                        strat: { title: 'STRATEGY', desc: 'Alineación jurídica con el ROI y visión de negocio nivel MBA.' },
+                        data: { title: 'DATA ANALYSIS', desc: 'Mitigación de riesgos mediante analítica predictiva y data-driven decisions.' }
+                    },
+                    profile: { loc: 'LOCALIZACIÓN', traj: 'TRAYECTORIA', years: '13+ Años', btn: 'Explorar Perfil' }
+                },
+                cv: {
+                    super: 'TRAYECTORIA PROFESIONAL', title: 'Experiencia.', edu: 'EDUCACIÓN', stack: 'TECH STACK',
+                    jobs: [
+                        {
+                            id: 1,
+                            company: 'TIER-1 LAW FIRM | BOLIVIA BRANCH',
+                            role: 'Senior Legal Operations & Compliance Specialist',
+                            period: '2012 — 2025',
+                            desc: 'En una de las firmas más influyentes de la región, operé en la intersección de la normativa compleja y la seguridad jurídica para Stakeholders internacionales.',
+                            achievements: [
+                                'Complex Litigation Strategy: Representación experta en litigios civiles estratégicos mediante el uso de evidencia estructurada.',
+                                'Compliance Frameworks: Liderazgo en programas de cumplimiento normativo y Data Privacy para capitales transnacionales.',
+                                'Global Mobility Solutions: Gestión estratégica de procesos migratorios corporativos para expatriados y transferencia de talento internacional.',
+                                'Regulatory Navigation: Simplificación de procesos burocráticos extensos en flujos de trabajo accionables para proyectos corporativos de alto nivel.',
+                                'Contract Architecture: Diseño de contratos complejos alineados con objetivos comerciales para mitigar la exposición regulatoria.'
+                            ]
+                        },
+                        {
+                            id: 2,
+                            company: 'INDUSTRIAL & FMCG LEADER | MANUFACTURING SECTOR',
+                            role: 'In-House Legal Counsel & Business Operations Lead',
+                            period: '2022 — 2025',
+                            desc: 'Lideré la reestructuración administrativa y legal de un gigante industrial, convirtiendo el cumplimiento normativo en un motor de agilidad estratégica.',
+                            achievements: [
+                                'Administrative Reengineering: Liderazgo en la reestructuración de procesos internos desde una perspectiva legal-MBA, optimizando la gestión operativa.',
+                                'Corporate Compliance Systems: Desarrollo de sistemas de cumplimiento preventivo para evitar sanciones en un entorno industrial regulado.',
+                                'Operations Reengineering: Transformación de flujos de trabajo para acelerar la toma de decisiones basada en evidencia cuantitativa.',
+                                'Strategic Advisory: Asesoría directa a alta gerencia sobre mitigación de riesgos operativos y roadmaps de cumplimiento práctico.',
+                                'CLM Ecosystem: Implementación de gestión de contratos integral, estandarizando flujos de aprobación y ciclos de vida comerciales.'
+                            ]
+                        }
+                    ],
+                    education: [{ year: 'UPSA / 2022', degree: 'Master of Business Administration' }, { year: 'UPSA / 2013', degree: 'Licenciatura en Derecho' }]
+                },
+                blog: { title: 'Diario.', tagline: 'Intersection of Law, Business, and Data Science.' }
+            },
+            en: {
+                nav: { home: 'HOME', exp: 'EXPERIENCE', blog: 'JOURNAL', btn: 'EN' },
+                hero: {
+                    title1: 'LEGAL,', title2: 'BUSINESS,', title3: 'DATA.',
+                    pillars: {
+                        ops: { title: 'LEGAL OPS', desc: 'Process scalability and CLM for high-velocity corporate ecosystems.' },
+                        strat: { title: 'STRATEGY', desc: 'MBA-level alignment of legal functions with ROI and business goals.' },
+                        data: { title: 'DATA ANALYSIS', desc: 'Risk mitigation through predictive analytics and data-driven decisions.' }
+                    },
+                    profile: { loc: 'LOCATION', traj: 'TRAJECTORY', years: '13+ Years', btn: 'Explore Profile' }
+                },
+                cv: {
+                    super: 'PROFESSIONAL JOURNEY', title: 'Experience.', edu: 'EDUCATION', stack: 'TECH STACK',
+                    jobs: [
+                        {
+                            id: 1,
+                            company: 'TIER-1 LAW FIRM | BOLIVIA BRANCH',
+                            role: 'Senior Legal Operations & Compliance Specialist',
+                            period: '2012 — 2025',
+                            desc: 'Within one of the region\'s most influential firms, I operated at the intersection of complex regulations and legal certainty for international Stakeholders.',
+                            achievements: [
+                                'Complex Litigation Strategy: Expert representation in strategic civil litigation using evidence-based tactics.',
+                                'Compliance Frameworks: Led regulatory compliance and Data Privacy programs for high-impact transnational capital.',
+                                'Global Mobility Solutions: Strategic management of corporate immigration processes for expats and international talent transfers.',
+                                'Regulatory Navigation: Streamlined extensive bureaucratic processes into actionable workflows for high-stakes projects.',
+                                'Contract Architecture: Drafted complex agreements aligned with commercial objectives to mitigate regulatory exposure.'
+                            ]
+                        },
+                        {
+                            id: 2,
+                            company: 'LEADING INDUSTRIAL AND MANUFACTURING COMPANY',
+                            role: 'In-House Legal Counsel & Business Operations Lead',
+                            period: '2022 — 2025',
+                            desc: 'I led the administrative and legal restructuring of an industrial giant, turning regulatory compliance into a driver of strategic agility.',
+                            achievements: [
+                                'Administrative Reengineering: Led the restructuring of internal processes from a legal-MBA perspective, optimizing operational management.',
+                                'Corporate Compliance Systems: Developed preventive compliance systems to avoid sanctions in a regulated industrial environment.',
+                                'Operations Reengineering: Transformed workflows to accelerate evidence-based decision-making using quantitative data.',
+                                'Strategic Advisory: Direct advisory to senior management on operational risk mitigation and compliance roadmaps.',
+                                'CLM Ecosystem: Implemented comprehensive contract management, standardizing approval flows and commercial lifecycles.'
+                            ]
+                        }
+                    ],
+                    education: [{ year: 'UPSA / 2022', degree: 'Master of Business Administration' }, { year: 'UPSA / 2013', degree: 'Bachelor of Laws (LL.B.)' }]
+                },
+                blog: { title: 'Journal.', tagline: 'Intersection of Law, Business, and Data Science.' }
+            }
+        };
+
+        // VIEW SWITCHING
+        function switchView(viewId) {
+            state.view = viewId;
+            document.querySelectorAll('[data-view]').forEach(el => el.classList.remove('active'));
+            document.getElementById(viewId + '-view').classList.add('active');
+
+            document.querySelectorAll('[id^="nav-"]').forEach(btn => btn.classList.remove('text-orange-600'));
+            document.querySelectorAll('[id^="nav-"]').forEach(btn => btn.classList.add('text-slate-400'));
+            document.getElementById('nav-' + viewId).classList.add('text-orange-600');
+            document.getElementById('nav-' + viewId).classList.remove('text-slate-400');
+
+            window.scrollTo(0, 0);
+        }
+
+        // LANGUAGE TOGGLE
+        function toggleLang() {
+            state.lang = state.lang === 'es' ? 'en' : 'es';
+            updateContent();
+        }
+
+        function updateContent() {
+            const t = translations[state.lang];
+
+            // Update nav
+            document.getElementById('nav-home').textContent = t.nav.home;
+            document.getElementById('nav-cv').textContent = t.nav.exp;
+            document.getElementById('nav-blog').textContent = t.nav.blog;
+            document.getElementById('lang-btn').textContent = t.nav.btn;
+
+            // Update hero
+            document.getElementById('hero-title-1').textContent = t.hero.title1;
+            document.getElementById('hero-title-2').textContent = t.hero.title2;
+            document.getElementById('hero-title-3').textContent = t.hero.title3;
+            document.getElementById('pillar-ops-title').textContent = t.hero.pillars.ops.title;
+            document.getElementById('pillar-ops-desc').textContent = t.hero.pillars.ops.desc;
+            document.getElementById('pillar-strat-title').textContent = t.hero.pillars.strat.title;
+            document.getElementById('pillar-strat-desc').textContent = t.hero.pillars.strat.desc;
+            document.getElementById('pillar-data-title').textContent = t.hero.pillars.data.title;
+            document.getElementById('pillar-data-desc').textContent = t.hero.pillars.data.desc;
+            document.getElementById('cta-btn').textContent = t.hero.profile.btn;
+
+            // Update profile labels - Desktop
+            document.getElementById('profile-loc-label').textContent = t.hero.profile.loc;
+            document.getElementById('profile-traj-label').textContent = t.hero.profile.traj;
+            document.getElementById('profile-years').textContent = t.hero.profile.years;
+
+            // Update profile labels - Mobile
+            document.getElementById('profile-loc-label-mobile').textContent = t.hero.profile.loc;
+            document.getElementById('profile-traj-label-mobile').textContent = t.hero.profile.traj;
+            document.getElementById('profile-years-mobile').textContent = t.hero.profile.years;
+
+            // Update CV
+            document.getElementById('cv-super').textContent = t.cv.super;
+            document.getElementById('cv-title').textContent = t.cv.title;
+            document.getElementById('edu-title').textContent = t.cv.edu;
+            document.getElementById('stack-title').textContent = t.cv.stack;
+            renderJobs();
+            renderEducation();
+
+            // Update blog
+            document.getElementById('blog-title').textContent = t.blog.title;
+            document.getElementById('blog-tagline').textContent = t.blog.tagline;
+        }
+
+        function renderJobs() {
+            const t = translations[state.lang];
+            const container = document.getElementById('jobs-container');
+            container.innerHTML = t.cv.jobs.map(job => `
+                <div onclick="toggleJob(${job.id})" class="bg-white border rounded-[2.5rem] p-10 cursor-pointer transition-all duration-500 hover:shadow-2xl ${state.expandedJob === job.id ? 'border-orange-200 shadow-xl' : 'border-slate-100'}">
+                    <div class="flex flex-col md:flex-row justify-between mb-4">
+                        <span class="text-[10px] font-black uppercase tracking-[0.2em] text-orange-600">${job.company}</span>
+                        <span class="text-xs font-black tracking-widest text-slate-950 mt-2 md:mt-0">${job.period}</span>
+                    </div>
+                    <h3 class="text-3xl font-black text-slate-950 mb-6 leading-tight">${job.role}</h3>
+                    <p class="text-lg text-slate-500 font-medium italic border-l-2 border-slate-100 pl-6 leading-relaxed mb-6">"${job.desc}"</p>
+                    <div class="overflow-hidden transition-all duration-500 ${state.expandedJob === job.id ? 'max-h-[800px] opacity-100 pt-6 border-t border-slate-50' : 'max-h-0 opacity-0'}">
+                        <div class="space-y-3">
+                            ${job.achievements.map(a => `
+                                <div class="flex gap-4 items-start">
+                                    <div class="mt-1 text-orange-600">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                    </div>
+                                    <p class="text-sm font-medium text-slate-600 leading-relaxed">${a}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div class="mt-6 flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-300">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${state.expandedJob === job.id ? 'M20 12H4' : 'M12 4v16m8-8H4'}"/></svg>
+                        <span>${state.expandedJob === job.id ? 'Minimize' : 'View Achievements'}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderEducation() {
+            const t = translations[state.lang];
+            const container = document.getElementById('edu-container');
+            container.innerHTML = t.cv.education.map(e => `
+                <div>
+                    <span class="text-[9px] font-black text-orange-600 uppercase tracking-widest block mb-1">${e.year}</span>
+                    <p class="text-lg font-bold text-slate-950 leading-tight">${e.degree}</p>
+                </div>
+            `).join('');
+        }
+
+        function toggleJob(jobId) {
+            state.expandedJob = state.expandedJob === jobId ? null : jobId;
+            renderJobs();
+        }
+
+        // INIT
+        document.addEventListener('DOMContentLoaded', () => {
+            updateContent();
+        });
+    </script>
+</body>
+
+</html>
